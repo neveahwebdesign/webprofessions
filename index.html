@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Professions creates modern, responsive websites for small businesses and creative brands.">
+  <title>Web Professions | Websites Made to Stand Out</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #211b2c;
+      --muted: #756d80;
+      --purple: #7654d6;
+      --purple-dark: #5d3cbd;
+      --lavender: #f0ebff;
+      --pink: #f9e8f2;
+      --cream: #fbfaff;
+      --line: #e9e4f1;
+      --white: #fff;
+      --shadow: 0 20px 60px rgba(47, 31, 83, .10);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    h1,h2,h3,h4 { font-family: "Manrope", sans-serif; line-height: 1.12; letter-spacing: -.04em; margin: 0; }
+    p { color: var(--muted); margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { background: #251d35; color: #eee8ff; text-align: center; padding: 9px 15px; font-size: 12px; letter-spacing: .04em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(251,250,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(233,228,241,.8); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: Manrope,sans-serif; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 13px; color: white; background: linear-gradient(135deg,#9878f4,#6846c7); box-shadow: 0 8px 18px #7654d640; font-size: 19px; }
+    .brand small { display: block; color: var(--muted); font: 500 10px "DM Sans",sans-serif; letter-spacing: .13em; text-transform: uppercase; margin-top: -4px; }
+    .navlinks { display: flex; align-items: center; gap: 27px; font-size: 13px; font-weight: 700; color: #5e566b; }
+    .navlinks a:hover { color: var(--purple); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; cursor: pointer; border-radius: 999px; padding: 14px 22px; font-weight: 700; font-size: 13px; transition: .2s ease; }
+    .btn-primary { color: white; background: var(--purple); box-shadow: 0 10px 22px #7654d633; }
+    .btn-primary:hover { background: var(--purple-dark); transform: translateY(-2px); }
+    .btn-light { background: white; color: var(--ink); border: 1px solid var(--line); }
+    .btn-light:hover { border-color: var(--purple); color: var(--purple); }
+    .menu-toggle { display: none; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; }
+    .hero { padding: 82px 0 72px; overflow: hidden; background: radial-gradient(circle at 80% 20%,#eee7ff 0,transparent 32%), radial-gradient(circle at 10% 90%,#fbeaf4 0,transparent 28%); }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 55px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--purple); background: #eee8ff; border: 1px solid #e4d9ff; padding: 8px 13px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 22px; }
+    .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: #9a7cf1; }
+    .hero h1 { font-size: clamp(42px,6vw,70px); max-width: 650px; }
+    .hero h1 em { color: var(--purple); font-style: normal; }
+    .hero-copy { font-size: 16px; max-width: 510px; margin: 22px 0 29px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .mini-proof { display: flex; align-items: center; gap: 12px; margin-top: 32px; font-size: 12px; color: var(--muted); }
+    .mini-proof strong { color: var(--ink); }
+    .avatar-stack { display: flex; }
+    .avatar-stack i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--cream); margin-left: -7px; background: #e5dcff; color: #5d3cbd; font-style: normal; font-size: 12px; font-weight: 800; }
+    .avatar-stack i:first-child { margin-left: 0; background: #f9dfea; color: #a24b7b; }
+    .hero-art { position: relative; min-height: 450px; }
+    .hero-photo { position: absolute; inset: 20px 20px 20px 30px; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow); background: #ddd; }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .floating-card { position: absolute; z-index: 2; background: white; border: 1px solid #eee9f5; border-radius: 18px; padding: 16px 18px; box-shadow: var(--shadow); }
+    .float-top { top: 0; left: 0; }
+    .float-bottom { right: 0; bottom: 0; }
+    .floating-card small { display: block; color: var(--muted); font-size: 10px; }
+    .floating-card strong { display: block; font: 800 15px Manrope,sans-serif; }
+    .float-icon { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: var(--lavender); color: var(--purple); margin-right: 8px; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 42px; text-align: center; }
+    .section-head .eyebrow { margin-bottom: 15px; }
+    .section-head h2 { font-size: clamp(31px,4vw,46px); }
+    .section-head p { margin-top: 15px; }
+    .services { background: white; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: white; transition: .2s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d9cdf8; }
+    .service-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--lavender); font-size: 22px; margin-bottom: 21px; }
+    .service-card h3 { font-size: 20px; margin-bottom: 10px; }
+    .service-card p { font-size: 13px; min-height: 65px; }
+    .service-card a { display: inline-block; margin-top: 20px; color: var(--purple); font-size: 12px; font-weight: 800; }
+    .portfolio { background: #f6f3fc; }
+    .portfolio-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+    .project { overflow: hidden; border-radius: 24px; background: white; box-shadow: 0 12px 40px #35235c0d; }
+    .project img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .project-info { padding: 20px 22px; }
+    .project-info h3 { font-size: 18px; margin-bottom: 5px; }
+    .project-info p { font-size: 12px; }
+    .project-tag { display: inline-block; margin-top: 12px; padding: 5px 9px; border-radius: 999px; background: #f0ebff; color: var(--purple); font-size: 10px; font-weight: 800; }
+    .portfolio-note { text-align: center; font-size: 11px; margin-top: 18px; }
+    .pricing { background: white; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; align-items: stretch; }
+    .price-card { position: relative; border: 1px solid var(--line); border-radius: 25px; padding: 29px; background: white; }
+    .price-card.featured { border: 2px solid var(--purple); box-shadow: 0 18px 45px #7654d61c; }
+    .popular { position: absolute; top: -13px; left: 25px; padding: 6px 12px; background: var(--purple); color: white; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+    .price-card h3 { font-size: 19px; }
+    .price { font: 800 39px Manrope,sans-serif; letter-spacing: -.05em; margin: 17px 0 3px; }
+    .price span { font: 500 12px "DM Sans",sans-serif; color: var(--muted); letter-spacing: 0; }
+    .price-desc { min-height: 43px; font-size: 12px; }
+    .features { list-style: none; padding: 18px 0 22px; margin: 0; border-top: 1px solid var(--line); }
+    .features li { padding: 7px 0; color: #625a6e; font-size: 12px; }
+    .features li::before { content: "✓"; color: var(--purple); font-weight: 900; margin-right: 9px; }
+    .price-card .btn { width: 100%; }
+    .fineprint { text-align: center; max-width: 760px; margin: 23px auto 0; font-size: 11px; }
+    .process { background: linear-gradient(120deg,#f3efff,#fff7fb); }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+    .step { padding: 22px; background: rgba(255,255,255,.78); border: 1px solid #ebe4f5; border-radius: 20px; }
+    .step-num { color: var(--purple); font: 800 12px Manrope,sans-serif; letter-spacing: .1em; }
+    .step h3 { font-size: 17px; margin: 12px 0 8px; }
+    .step p { font-size: 12px; }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 55px; align-items: center; }
+    .about-image { min-height: 370px; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .about-copy h2 { font-size: clamp(30px,4vw,44px); margin: 13px 0 18px; }
+    .about-copy p { margin-bottom: 13px; font-size: 14px; }
+    .contact { background: #251d35; color: white; }
+    .contact .section-head p { color: #c7bed5; }
+    .contact .eyebrow { background: #3b2e55; border-color: #4b3b69; color: #d9ccff; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 40px; align-items: start; }
+    .contact-copy h2 { font-size: clamp(32px,4vw,47px); margin-bottom: 17px; }
+    .contact-copy p { color: #c7bed5; font-size: 14px; }
+    .contact-detail { margin-top: 28px; padding: 17px 18px; border: 1px solid #514363; border-radius: 15px; color: #eee8ff; font-size: 12px; }
+    .contact-form { background: white; color: var(--ink); border-radius: 24px; padding: 28px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .field.full { grid-column: 1/-1; }
+    label { font-size: 11px; font-weight: 800; color: #4e4659; }
+    input,select,textarea { width: 100%; border: 1px solid #e5dfed; border-radius: 12px; padding: 12px 13px; background: #fdfcff; color: var(--ink); outline: none; font-size: 12px; }
+    input:focus,select:focus,textarea:focus { border-color: var(--purple); box-shadow: 0 0 0 3px #7654d61c; }
+    textarea { min-height: 105px; resize: vertical; }
+    .form-hint { font-size: 10px; color: var(--muted); margin: 10px 0 15px; }
+    .form-status { font-size: 12px; margin-top: 12px; color: var(--purple); }
+    footer { background: #1d1729; color: #c7bed5; padding: 28px 0; font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .footer-brand { color: white; font: 800 14px Manrope,sans-serif; }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links a:hover { color: white; }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; left: 0; right: 0; top: 78px; background: white; padding: 22px; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 15px; }
+      .navlinks.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav > .btn { display: none; }
+      .hero-grid,.about-grid,.contact-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 390px; }
+      .service-grid,.pricing-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 28px,1160px); }
+      section { padding: 65px 0; }
+      .hero { padding: 58px 0; }
+      .hero-art { min-height: 310px; }
+      .hero-photo { inset: 18px 8px 18px 15px; }
+      .service-grid,.pricing-grid,.portfolio-grid,.steps { grid-template-columns: 1fr; }
+      .project img { height: 220px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .contact-form { padding: 20px; }
+      .mini-proof { align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">THOUGHTFUL DESIGN · CLEAN WEBSITES · BUILT FOR SMALL BUSINESSES</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Web Professions home">
+        <span class="brand-mark">N</span>
+        <span>WEB PROFESSIONS <small>WEB DESIGNS</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks">
+        <a href="#services">Services</a><a href="#work">My Work</a><a href="#pricing">Pricing</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Book a Project ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span></span> YOUR IDEAS, BEAUTIFULLY ONLINE</div>
+          <h1>Websites that make your business <em>stand out.</em></h1>
+          <p class="hero-copy">Modern, welcoming websites for small businesses, independent brands, and big ideas. Let's turn your next idea into a polished online home.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Let's Build Your Website ↗</a>
+            <a class="btn btn-light" href="#work">Explore My Work</a>
+          </div>
+          <div class="mini-proof">
+            <div class="avatar-stack"><i>N</i><i>✦</i><i>W</i></div>
+            <span><strong>Personal attention.</strong><br>Clear communication from start to finish.</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="floating-card float-top"><span class="float-icon">✦</span><strong>Fresh ideas</strong><small>Made for your brand</small></div>
+          <div class="hero-photo"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=85" alt="Modern website displayed on a desktop computer"></div>
+          <div class="floating-card float-bottom"><strong>01 — 05 pages</strong><small>Simple to multi-page websites</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">WHAT I CAN CREATE</div>
+          <h2>A website that fits <em style="color:var(--purple);font-style:normal">your next step.</em></h2>
+          <p>Whether you need a simple online introduction or a complete multi-page website, we'll start with what your business needs.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">✧</div><h3>One-Page Websites</h3><p>A focused, scroll-friendly page that introduces your business, highlights your services, and makes it easy to get in touch.</p><a href="#pricing">Explore one-page pricing →</a></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Multi-Page Websites</h3><p>A complete website with separate pages for your home, about, services, gallery, menu, or contact information.</p><a href="#pricing">Explore full website pricing →</a></article>
+          <article class="service-card"><div class="service-icon">♡</div><h3>Website Refresh</h3><p>Give an existing website a cleaner look, clearer layout, and a more consistent visual style.</p><a href="#contact">Ask about a refresh →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">SELECTED CONCEPT WORK</div>
+          <h2>Design with purpose. <em style="color:var(--purple);font-style:normal">Made to connect.</em></h2>
+          <p>A look at sample concepts and the kinds of visual directions a project could take.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85" alt="Restaurant interior concept for a restaurant website">
+            <div class="project-info"><h3>Local Chicken House</h3><p>Restaurant website concept with a bold, welcoming food-business style and dedicated content sections.</p><span class="project-tag">SELF-INITIATED DEMO PROJECT</span></div>
+          </article>
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Bright modern creative studio workspace">
+            <div class="project-info"><h3>Small Business Style Direction</h3><p>A clean, modern visual direction for a service-based business or creative brand.</p><span class="project-tag">INSPIRATION CONCEPT</span></div>
+          </article>
+        </div>
+        <p class="portfolio-note">Portfolio images are visual examples. Project previews are clearly identified as concepts, not paid client work.</p>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">SIMPLE STARTING PRICES</div>
+          <h2>Choose the website <em style="color:var(--purple);font-style:normal">you need.</em></h2>
+          <p>These are introductory estimates for clearly scoped projects. Final pricing is confirmed after discussing your pages, features, and content.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>One-Page Website</h3><div class="price">$100 <span>starting price</span></div>
+            <p class="price-desc">A polished single page for a simple business or personal brand.</p>
+            <ul class="features"><li>One custom page</li><li>Intro and service sections</li><li>Contact section or button</li><li>Mobile-friendly layout</li><li>One revision round</li></ul>
+            <a class="btn btn-light" href="#contact" data-package="One-Page Website">Choose One Page</a>
+          </article>
+          <article class="price-card featured">
+            <span class="popular">MOST COMPLETE</span>
+            <h3>Full Website</h3><div class="price">$250 <span>starting price</span></div>
+            <p class="price-desc">A multi-page website for a business ready for a bigger online presence.</p>
+            <ul class="features"><li>Up to 5 pages</li><li>Home, About, Services, Contact</li><li>Custom colors and styling</li><li>Mobile-friendly layout</li><li>Two revision rounds</li></ul>
+            <a class="btn btn-primary" href="#contact" data-package="Full Website">Choose Full Website</a>
+          </article>
+          <article class="price-card">
+            <h3>Custom Project</h3><div class="price">$350+ <span>quoted per project</span></div>
+            <p class="price-desc">For larger websites or projects with extra features and requirements.</p>
+            <ul class="features"><li>More than 5 pages</li><li>Custom layout and sections</li><li>Feature discussion first</li><li>Project-specific estimate</li><li>Scope agreed in writing</li></ul>
+            <a class="btn btn-light" href="#contact" data-package="Custom Project">Request a Quote</a>
+          </article>
+        </div>
+        <p class="fineprint">Starting prices are estimates, not instant checkout prices. Domain names, hosting, paid tools, online stores, booking systems, and advanced integrations may cost extra. A project begins only after the scope, timeline, payment arrangements, and responsibilities are agreed in writing.</p>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">HOW IT WORKS</div><h2>From first idea to <em style="color:var(--purple);font-style:normal">website launch.</em></h2><p>A clear process helps everyone know what happens next.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">STEP 01</div><h3>Tell me your idea</h3><p>Share your business, goals, pages, and the style you have in mind.</p></article>
+          <article class="step"><div class="step-num">STEP 02</div><h3>Plan the project</h3><p>Review the page list, features, estimate, timeline, and responsibilities.</p></article>
+          <article class="step"><div class="step-num">STEP 03</div><h3>Design and build</h3><p>Create the agreed website and share progress for feedback.</p></article>
+          <article class="step"><div class="step-num">STEP 04</div><h3>Review and launch</h3><p>Complete agreed revisions, test the site, and plan the launch together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-grid">
+        <div class="about-image"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Web designer workspace with computer and code"></div>
+        <div class="about-copy">
+          <div class="eyebrow">A LITTLE ABOUT THE STUDIO</div>
+          <h2>Creative thinking meets clean <em style="color:var(--purple);font-style:normal">web design.</em></h2>
+          <p>Web Professions is a growing creative web-design studio focused on clean layouts, thoughtful details, and welcoming online experiences for small businesses and creative ideas.</p>
+          <p>Each project starts by understanding what the business needs and building a design direction around its goals. The aim is simple: make the website clear, attractive, and easy to explore.</p>
+          <a class="btn btn-primary" href="#contact">Tell Me About Your Project ↗</a>
+        </div>
+      </div>
+    </section>
+
+    
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <div class="eyebrow">LET'S TALK ABOUT YOUR IDEA</div>
+        <h2>Ready for a website that feels like <span style="color:#bdaaff">your brand?</span></h2>
+        <p>Tell us a little about your project. This form sends a project inquiry request; it does not confirm a booking or charge you.</p>
+
+        <div class="contact-detail">
+          ✉ Business email:
+          <strong><a href="mailto:tyvic1213@gmail.com">tyvic1213@gmail.com</a></strong>
+          <br><br>
+          ☎ Business phone:
+          <strong><a href="tel:+18034978814">(803) 497-8814</a></strong>
+        </div>
+      </div>
+
+      <form class="contact-form"
+            id="projectForm"
+            action="https://formsubmit.co/tyvic1213@gmail.com"
+            method="POST">
+
+        <input type="hidden" name="_subject" value="New WEB PROFESSIONS Website Request">
+
+        <h3 style="font-size:22px;margin-bottom:7px">Project inquiry</h3>
+        <p style="font-size:12px;margin-bottom:22px">Share the basics and we'll follow up.</p>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">YOUR NAME *</label>
+            <input id="name" name="name" required placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label for="business">BUSINESS NAME</label>
+            <input id="business" name="business" placeholder="Your business">
+          </div>
+
+          <div class="field">
+            <label for="email">EMAIL ADDRESS *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="field">
+            <label for="package">WHAT DO YOU NEED? *</label>
+            <select id="package" name="package" required>
+              <option value="">Choose a service</option>
+              <option>One-Page Website</option>
+              <option>Full Website (up to 5 pages)</option>
+              <option>Custom Project</option>
+              <option>Website Refresh</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="details">TELL US ABOUT YOUR PROJECT *</label>
+            <textarea id="details" name="details" required placeholder="What does your business do? What pages or features would you like?"></textarea>
+          </div>
+        </div>
+
+        <p class="form-hint">Please don't include passwords, payment details, or sensitive personal information.</p>
+
+        <button class="btn btn-primary" type="submit" style="width:100%">
+          Send Project Request ↗
+        </button>
+
+        <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div>
+      <div class="footer-brand">WEB PROFESSIONS</div>
+      <div>Thoughtful websites for growing ideas.</div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div>© <span id="year"></span> Web Professions</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navlinks = document.getElementById('navlinks');
+
+  menuToggle.addEventListener('click', () => {
+    navlinks.classList.toggle('open');
+  });
+
+  navlinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+    });
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('[data-package]').forEach(button => {
+    button.addEventListener('click', () => {
+      document.getElementById('package').value = button.dataset.package;
+    });
+  });
+</script>
+</body>
+</html>
