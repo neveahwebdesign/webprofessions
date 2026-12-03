@@ -271,7 +271,7 @@
             <br><br>☎ Business phone:<br><strong><a href="tel:+18034978814">(803) 497-8814</a></strong>
           </div>
         </div>
-        <form class="contact-form" action="https://formsubmit.co/tyvic1213@gmail.com" method="POST">
+        <form class="contact-form" id="projectForm" action="https://formsubmit.co/ajax/tyvic1213@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New WEB PROFESSIONS Website Request">
           <input type="hidden" name="_captcha" value="true">
           <h3>Project inquiry</h3>
@@ -285,6 +285,7 @@
           </div>
           <p class="form-hint">Please don't include passwords, payment details, or sensitive personal information.</p>
           <button class="btn btn-primary" type="submit" style="width:100%">Send Project Request ↗</button>
+          <p id="formStatus" role="status" aria-live="polite" style="font-size:12px;margin-top:12px;text-align:center;"></p>
         </form>
       </div>
     </section>
@@ -311,6 +312,49 @@
       menuToggle.setAttribute("aria-expanded", "false");
     }));
     document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Project inquiry form: submit in the background without leaving the page.
+    const projectForm = document.getElementById("projectForm");
+    const formStatus = document.getElementById("formStatus");
+    const submitButton = projectForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+
+    projectForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending request...";
+      formStatus.textContent = "Sending your project request...";
+
+      try {
+        const response = await fetch(projectForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(
+            Object.fromEntries(new FormData(projectForm))
+          )
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || String(result.success) !== "true") {
+          throw new Error(result.message || "Submission was not accepted.");
+        }
+
+        formStatus.textContent = "Thank you! Your request was submitted successfully.";
+        projectForm.reset();
+
+      } catch (error) {
+        formStatus.textContent =
+          "Sorry, your request could not be confirmed. Please try again or email tyvic1213@gmail.com.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
   </script>
 </body>
 </html>
