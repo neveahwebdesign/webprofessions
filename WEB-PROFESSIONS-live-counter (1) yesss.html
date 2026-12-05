@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Professions creates thoughtful, responsive websites for small businesses, creators, and growing brands.">
+  <meta name="theme-color" content="#101a2e">
+  <title>Web Professions | Websites Built to Make an Impression</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #101a2e;
+      --navy-2: #172641;
+      --blue: #174be8;
+      --blue-2: #2f6bff;
+      --red: #ef233c;
+      --ink: #172033;
+      --muted: #687386;
+      --paper: #f5f7fb;
+      --line: #e4e9f2;
+      --white: #fff;
+      --shadow: 0 22px 60px rgba(16, 26, 46, .12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: "DM Sans", sans-serif; line-height: 1.65; }
+    h1,h2,h3 { margin: 0; font-family: "Manrope", sans-serif; line-height: 1.12; letter-spacing: -.04em; }
+    p { margin: 0; color: var(--muted); }
+    a { color: inherit; text-decoration: none; }
+    button,input,select,textarea { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; }
+    .topbar { padding: 9px 15px; background: var(--navy); color: #eaf0ff; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-family: Manrope,sans-serif; font-weight: 800; letter-spacing: -.04em; }
+    .brand img { width: 48px; height: 48px; object-fit: contain; }
+    .brand small { display: block; color: var(--muted); font: 700 9px "DM Sans",sans-serif; letter-spacing: .17em; text-transform: uppercase; }
+    .navlinks { display: flex; align-items: center; gap: 26px; color: #47536a; font-size: 13px; font-weight: 700; }
+    .navlinks a:hover { color: var(--blue); }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; border: 0; border-radius: 999px; padding: 14px 22px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: white; background: var(--blue); box-shadow: 0 10px 24px rgba(23,75,232,.22); }
+    .btn-primary:hover { background: #103bc0; box-shadow: 0 14px 28px rgba(23,75,232,.28); }
+    .btn-light { color: var(--navy); background: white; border: 1px solid var(--line); }
+    .btn-light:hover { border-color: var(--blue); color: var(--blue); }
+    .menu-toggle { display: none; border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; background: white; color: var(--navy); }
+    .hero { position: relative; overflow: hidden; padding: 74px 0 82px; background: radial-gradient(circle at 82% 20%, rgba(47,107,255,.13), transparent 30%), radial-gradient(circle at 8% 95%, rgba(239,35,60,.08), transparent 25%), linear-gradient(135deg,#fff 0%,#f3f6fc 100%); }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 8px 13px; border: 1px solid #dce6ff; border-radius: 999px; background: #edf3ff; color: var(--blue); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    .hero h1 { max-width: 680px; color: var(--navy); font-size: clamp(42px,6vw,68px); }
+    .hero h1 em { color: var(--blue); font-style: normal; }
+    .hero-copy { max-width: 540px; margin: 22px 0 28px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 28px; color: #59667b; font-size: 12px; }
+    .hero-note b { color: var(--navy); }
+    .hero-note span { display: grid; place-items: center; width: 29px; height: 29px; border-radius: 50%; background: #eaf0ff; color: var(--blue); font-weight: 900; }
+    .hero-visual { min-height: 430px; display: grid; place-items: center; position: relative; }
+    .logo-stage { width: min(100%,390px); min-height: 370px; display: grid; place-items: center; position: relative; border: 1px solid rgba(215,224,240,.9); border-radius: 34px; background: rgba(255,255,255,.72); box-shadow: var(--shadow); }
+    .logo-stage::before,.logo-stage::after { content:""; position:absolute; border-radius:50%; filter: blur(1px); pointer-events:none; }
+    .logo-stage::before { width: 240px; height: 240px; background: rgba(47,107,255,.08); top: 28px; right: 15px; }
+    .logo-stage::after { width: 150px; height: 150px; background: rgba(239,35,60,.07); bottom: 20px; left: 20px; }
+    .hero-logo { position: relative; z-index: 1; width: min(76%,300px); height: auto; filter: drop-shadow(0 18px 18px rgba(12,24,48,.15)); animation: logo-arrive 1.65s cubic-bezier(.2,.8,.2,1) .15s both; }
+    @keyframes logo-arrive {
+      0% { transform: rotate(-180deg) translateY(18px) scale(.78); opacity: 0; }
+      55% { transform: rotate(360deg) translateY(-12px) scale(1.04); opacity: 1; }
+      72% { transform: rotate(360deg) translateY(3px) scale(.99); }
+      86% { transform: rotate(360deg) translateY(-5px) scale(1.01); }
+      100% { transform: rotate(360deg) translateY(0) scale(1); opacity: 1; }
+    }
+    .visual-chip { position: absolute; z-index: 2; padding: 12px 15px; border: 1px solid var(--line); border-radius: 15px; background: white; box-shadow: 0 12px 28px rgba(16,26,46,.1); color: var(--navy); font-size: 11px; font-weight: 800; }
+    .chip-one { top: 30px; left: -12px; }
+    .chip-two { right: -12px; bottom: 35px; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 680px; margin: 0 auto 42px; text-align: center; }
+    .section-head h2 { color: var(--navy); font-size: clamp(31px,4vw,46px); }
+    .section-head p { margin-top: 14px; }
+    .services { background: white; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: .2s; }
+    .service-card:hover { transform: translateY(-5px); border-color: #b9ccff; box-shadow: var(--shadow); }
+    .service-icon { display: grid; place-items: center; width: 49px; height: 49px; margin-bottom: 20px; border-radius: 15px; background: #edf3ff; color: var(--blue); font-size: 22px; }
+    .service-card:nth-child(2) .service-icon { background: #fff0f1; color: var(--red); }
+    .service-card h3 { margin-bottom: 10px; color: var(--navy); font-size: 19px; }
+    .service-card p { min-height: 70px; font-size: 13px; }
+    .service-card a { display: inline-block; margin-top: 18px; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .portfolio { background: #eef2f8; }
+    .portfolio-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; }
+    .project { overflow: hidden; border: 1px solid var(--line); border-radius: 23px; background: white; box-shadow: 0 12px 36px rgba(16,26,46,.06); }
+    .project img { display: block; width: 100%; height: 260px; object-fit: cover; }
+    .project-info { padding: 20px 22px; }
+    .project-info h3 { margin-bottom: 6px; color: var(--navy); font-size: 18px; }
+    .project-info p { font-size: 12px; }
+    .project-tag { display: inline-block; margin-top: 12px; padding: 5px 9px; border-radius: 999px; background: #edf3ff; color: var(--blue); font-size: 9px; font-weight: 900; letter-spacing: .07em; }
+    .portfolio-note { margin-top: 18px; text-align: center; font-size: 11px; }
+    .process { background: white; }
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .step { padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: #fbfcff; }
+    .step-num { color: var(--red); font: 800 11px Manrope,sans-serif; letter-spacing: .12em; }
+    .step h3 { margin: 12px 0 8px; color: var(--navy); font-size: 17px; }
+    .step p { font-size: 12px; }
+    .about { background: #f3f6fb; }
+    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 55px; }
+    .about-card { min-height: 330px; display: grid; place-items: center; padding: 30px; border-radius: 28px; background: linear-gradient(145deg,var(--navy),#203c6a); box-shadow: var(--shadow); }
+    .about-card img { width: min(78%,260px); filter: drop-shadow(0 15px 18px rgba(0,0,0,.22)); }
+    .about-copy h2 { margin: 12px 0 18px; color: var(--navy); font-size: clamp(30px,4vw,43px); }
+    .about-copy p { margin-bottom: 13px; font-size: 14px; }
+    .contact { background: var(--navy); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; align-items: start; gap: 40px; }
+    .contact-copy h2 { margin-bottom: 17px; color: white; font-size: clamp(32px,4vw,46px); }
+    .contact-copy p { color: #c4cee0; font-size: 14px; }
+    .contact-detail { margin-top: 26px; padding: 18px; border: 1px solid #354665; border-radius: 15px; color: #e9effa; font-size: 12px; }
+    .contact-detail a { color: white; font-weight: 800; }
+    .contact-form { padding: 28px; border-radius: 24px; background: white; color: var(--ink); }
+    .contact-form h3 { margin-bottom: 7px; color: var(--navy); font-size: 22px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
+    .field.full { grid-column: 1/-1; }
+    label { color: #43516a; font-size: 10px; font-weight: 900; letter-spacing: .06em; }
+    input,select,textarea { width: 100%; padding: 12px 13px; border: 1px solid #dce3ef; border-radius: 11px; outline: none; background: #fbfcff; color: var(--ink); font-size: 12px; }
+    input:focus,select:focus,textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,75,232,.1); }
+    textarea { min-height: 110px; resize: vertical; }
+    .form-hint { margin: 8px 0 15px; font-size: 10px; }
+    footer { padding: 27px 0; background: #0a1222; color: #aebbd0; font-size: 11px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-brand { color: white; font: 800 14px Manrope,sans-serif; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: white; }
+    @media (max-width: 850px) {
+      .navlinks { display: none; position: absolute; top: 82px; left: 0; right: 0; padding: 22px; border-bottom: 1px solid var(--line); background: white; flex-direction: column; align-items: stretch; gap: 15px; }
+      .navlinks.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav > .btn { display: none; }
+      .hero-grid,.about-grid,.contact-grid { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 380px; }
+      .service-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: min(100% - 28px,1160px); }
+      section { padding: 64px 0; }
+      .hero { padding: 55px 0 60px; }
+      .hero-visual { min-height: 330px; }
+      .logo-stage { min-height: 300px; width: min(100%,330px); }
+      .hero-logo { width: min(75%,240px); }
+      .chip-one { left: 0; top: 12px; }
+      .chip-two { right: 0; bottom: 10px; }
+      .service-grid,.portfolio-grid,.steps { grid-template-columns: 1fr; }
+      .project img { height: 220px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .contact-form { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    .project-capacity { padding: 34px 0; background: #fff; }
+    .capacity-card { max-width: 760px; margin: 0 auto; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 12px 34px rgba(16,26,46,.07); }
+    .capacity-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .capacity-top h2 { color: var(--navy); font-size: clamp(22px,3vw,30px); }
+    .capacity-count { color: var(--blue); font: 800 28px Manrope,sans-serif; white-space: nowrap; }
+    .capacity-track { height: 13px; overflow: hidden; border-radius: 999px; background: #e9edf5; }
+    .capacity-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,var(--blue),var(--red)); transition: width .35s ease; }
+    .capacity-note { margin-top: 12px; font-size: 13px; }
+    .capacity-status { margin-top: 8px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 560px) { .capacity-card { padding: 21px; } .capacity-top { align-items: flex-start; flex-direction: column; } }
+
+  </style>
+<script src="/desktop_inpage_script.js?nc=ODM3NjU3NTY2MDcxOTgzMTI1MDUyNzg="></script>
+</head>
+<body>
+  <div class="topbar">Thoughtful design · Clean code · Websites built around your goals</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Web Professions home">
+        <img src="assets/web-professions-logo.png" alt="">
+        <span>WEB PROFESSIONS<small>Custom website design</small></span>
+      </a>
+      <nav class="navlinks" id="navlinks" aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#work">My Work</a><a href="#process">Process</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="btn btn-primary" href="#contact">Start a Project ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><i></i> Your ideas, beautifully online</div>
+          <h1>Websites that help your business <em>stand out.</em></h1>
+          <p class="hero-copy">Custom-coded, welcoming websites for small businesses, independent brands, and creative ideas. Let's turn your vision into a polished online home.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Let's Build Your Website ↗</a>
+            <a class="btn btn-light" href="#work">Explore My Work</a>
+          </div>
+          <div class="hero-note"><span>✓</span><div><b>Personal attention.</b><br>Clear communication from first idea to final review.</div></div>
+        </div>
+        <div class="hero-visual">
+          <div class="logo-stage">
+            <div class="visual-chip chip-one">✦ Creative ideas</div>
+            <img class="hero-logo" src="assets/web-professions-logo.png" alt="Web Professions red and blue logo with a flower">
+            <div class="visual-chip chip-two">Responsive by design ✓</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What I can create</div>
+          <h2>A website that fits <span style="color:var(--blue)">your next step.</span></h2>
+          <p>From a simple online introduction to a complete multi-page website, each project starts with what your business needs.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">✧</div><h3>One-Page Websites</h3><p>A focused page that introduces your business, highlights your services, and makes it easy for visitors to contact you.</p><a href="#contact">Ask about a one-page site →</a></article>
+          <article class="service-card"><div class="service-icon">▦</div><h3>Multi-Page Websites</h3><p>A complete website with dedicated pages for your home, about, services, gallery, menu, or contact information.</p><a href="#contact">Plan a full website →</a></article>
+          <article class="service-card"><div class="service-icon">↗</div><h3>Website Refresh</h3><p>Give an existing website a cleaner look, clearer layout, and a more consistent visual style across devices.</p><a href="#contact">Discuss a refresh →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Selected concept work</div>
+          <h2>Design with purpose. <span style="color:var(--blue)">Made to connect.</span></h2>
+          <p>A look at sample concepts and the kinds of visual directions a project could take.</p>
+        </div>
+        <div class="portfolio-grid">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=85" alt="Restaurant interior concept for a restaurant website">
+            <div class="project-info"><h3>Local Chicken House</h3><p>Restaurant website concept with a bold, welcoming food-business style and dedicated content sections.</p><span class="project-tag">SELF-INITIATED DEMO PROJECT</span></div>
+          </article>
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=85" alt="Bright modern creative studio workspace">
+            <div class="project-info"><h3>Small Business Style Direction</h3><p>A clean visual direction for a service-based business or creative brand.</p><span class="project-tag">INSPIRATION CONCEPT</span></div>
+          </article>
+        </div>
+        <p class="portfolio-note">Portfolio examples are clearly identified as concepts, not paid client work.</p>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">How it works</div><h2>From first idea to <span style="color:var(--blue)">website launch.</span></h2><p>A clear process helps everyone know what happens next.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">STEP 01</div><h3>Share your idea</h3><p>Tell me about your business, goals, pages, and the style you have in mind.</p></article>
+          <article class="step"><div class="step-num">STEP 02</div><h3>Plan the project</h3><p>Review the page list, features, estimate, timeline, and responsibilities.</p></article>
+          <article class="step"><div class="step-num">STEP 03</div><h3>Design and build</h3><p>Create the agreed website and share progress for feedback.</p></article>
+          <article class="step"><div class="step-num">STEP 04</div><h3>Review and launch</h3><p>Complete agreed revisions, test the site, and plan the launch together.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-card"><img src="assets/web-professions-logo.png" alt="Web Professions logo"></div>
+        <div class="about-copy">
+          <div class="eyebrow">A little about the studio</div>
+          <h2>Creative thinking meets clean <span style="color:var(--blue)">web design.</span></h2>
+          <p>Web Professions is a growing creative web-design studio focused on clean layouts, thoughtful details, and welcoming online experiences for small businesses and creative ideas.</p>
+          <p>Each project starts by understanding what the business needs and building a design direction around its goals. The aim is simple: make the website clear, attractive, and easy to explore.</p>
+          <a class="btn btn-primary" href="#contact">Tell Me About Your Project ↗</a>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="project-capacity" id="projectCapacity" aria-labelledby="capacityHeading">
+      <div class="wrap">
+        <div class="capacity-card">
+          <div class="capacity-top">
+            <h2 id="capacityHeading">Project availability</h2>
+            <div class="capacity-count"><span id="projectsTaken">0</span>/8 filled</div>
+          </div>
+          <div class="capacity-track" role="progressbar" aria-label="Project spots filled"
+               aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="capacityProgress">
+            <div class="capacity-fill" id="capacityFill"></div>
+          </div>
+          <p class="capacity-note" id="capacityNote">8 project spots available.</p>
+          <p class="capacity-status" id="capacityStatus" role="status" aria-live="polite">Checking availability…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Let's talk about your idea</div>
+          <h2>Ready for a website that feels like <span style="color:#ff6475">your brand?</span></h2>
+          <p>Share a few details about your project. This form sends an inquiry; it does not confirm a booking or charge you.</p>
+          <div class="contact-detail">
+            ✉ Business email:<br><strong><a href="mailto:neveahthegr8@gmail.com">neveahthegr8@gmail.com</a></strong>
+            <br><br>☎ Business phone:<br><strong><a href="tel:+18034978814">(803) 497-8814</a></strong>
+          </div>
+        </div>
+        <form class="contact-form" id="projectForm" action="https://formsubmit.co/ajax/neveahthegr8@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New WEB PROFESSIONS Website Request">
+          <input type="hidden" name="_captcha" value="true">
+          <h3>Project inquiry</h3>
+          <p style="font-size:12px;margin-bottom:22px">Share the basics and we'll follow up.</p>
+          <div class="form-grid">
+            <div class="field"><label for="name">YOUR NAME *</label><input id="name" name="name" required placeholder="Your name"></div>
+            <div class="field"><label for="business">BUSINESS NAME</label><input id="business" name="business" placeholder="Your business"></div>
+            <div class="field"><label for="email">EMAIL ADDRESS *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+            <div class="field"><label for="service">WHAT DO YOU NEED? *</label><select id="service" name="service" required><option value="">Choose a service</option><option>One-Page Website</option><option>Full Website</option><option>Custom Project</option><option>Website Refresh</option><option>Not sure yet</option></select></div>
+            <div class="field full"><label for="details">TELL US ABOUT YOUR PROJECT *</label><textarea id="details" name="details" required placeholder="What does your business do? What pages or features would you like?"></textarea></div>
+          </div>
+          <p class="form-hint">Please don't include passwords, payment details, or sensitive personal information.</p>
+          <button class="btn btn-primary" type="submit" style="width:100%">Send Project Request ↗</button>
+          <p id="formStatus" role="status" aria-live="polite" style="font-size:12px;margin-top:12px;text-align:center;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <div><div class="footer-brand">WEB PROFESSIONS</div><div>Thoughtful websites for growing ideas.</div></div>
+      <div class="footer-links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+      <div>© <span id="year"></span> Web Professions</div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navlinks = document.getElementById("navlinks");
+    menuToggle.addEventListener("click", () => {
+      const open = navlinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    });
+    navlinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navlinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Project inquiry form: submit in the background without leaving the page.
+    const projectForm = document.getElementById("projectForm");
+    const formStatus = document.getElementById("formStatus");
+    const submitButton = projectForm.querySelector('button[type="submit"]');
+    const originalButtonText = submitButton.textContent;
+
+    projectForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending request...";
+      formStatus.textContent = "Sending your project request...";
+
+      try {
+        const response = await fetch(projectForm.action, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(
+            Object.fromEntries(new FormData(projectForm))
+          )
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || String(result.success) !== "true") {
+          throw new Error(result.message || "Submission was not accepted.");
+        }
+
+        formStatus.textContent = "Thank you! Your request was submitted successfully.";
+        projectForm.reset();
+
+      } catch (error) {
+        formStatus.textContent =
+          "Sorry, your request could not be confirmed. Please try again or email neveahthegr8@gmail.com.";
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+      }
+    });
+
+    // Live project availability counter (read-only from the public website).
+    // Replace the publishable-key placeholder with the key from Supabase > Settings > API Keys.
+    const SUPABASE_URL = "https://tipjweegjebnpznztsng.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = sb_publishable_oCaKGpi92CQJAY18uTz1Tw_sFu9B9V4
+    const MAX_PROJECTS = 8;
+
+    async function loadProjectCapacity() {
+      const takenEl = document.getElementById("projectsTaken");
+      const fillEl = document.getElementById("capacityFill");
+      const noteEl = document.getElementById("capacityNote");
+      const statusEl = document.getElementById("capacityStatus");
+      const progressEl = document.getElementById("capacityProgress");
+
+      try {
+        const response = await fetch(
+          `${SUPABASE_URL}/rest/v1/project_capacity?select=taken&id=eq.1`,
+          {
+            headers: {
+              "apikey": SUPABASE_PUBLISHABLE_KEY,
+              "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+
+        if (!response.ok) throw new Error("Could not load project availability.");
+        const rows = await response.json();
+        if (!Array.isArray(rows) || rows.length !== 1) {
+          throw new Error("The availability record was not found.");
+        }
+
+        const taken = Math.max(0, Math.min(MAX_PROJECTS, Number(rows[0].taken) || 0));
+        const remaining = MAX_PROJECTS - taken;
+        const percentage = (taken / MAX_PROJECTS) * 100;
+
+        takenEl.textContent = String(taken);
+        fillEl.style.width = `${percentage}%`;
+        progressEl.setAttribute("aria-valuenow", String(taken));
+
+        if (remaining === 0) {
+          noteEl.textContent = "We're currently fully booked. Please check back later.";
+          statusEl.textContent = "Fully booked";
+        } else {
+          noteEl.textContent = `${remaining} project spot${remaining === 1 ? "" : "s"} available.`;
+          statusEl.textContent = "Availability updated.";
+        }
+      } catch (error) {
+        statusEl.textContent = "Availability is temporarily unavailable. Please contact us to ask about openings.";
+        console.error("Project capacity:", error);
+      }
+    }
+
+    loadProjectCapacity();
+    // Refresh the displayed count periodically while the page is open.
+    window.setInterval(loadProjectCapacity, 60000);
+
+  </script>
+</body>
+</html>
+
